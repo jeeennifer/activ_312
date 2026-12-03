@@ -1,1 +1,16 @@
-__pycache__ *.pyc .venv .env
+# Entorno virtual
+.venv/
+.env
+
+# Archivos temporales Python
+__pycache__/
+*.pyc
+
+# Reportes de seguridad
+reportes_seguridad/
+
+# Archivos locales de inventario
+requirements-lock.txt
+
+# Archivos generados por SonarScanner
+.scannerwork/
