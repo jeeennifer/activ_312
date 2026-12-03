@@ -32,6 +32,18 @@ pipeline {
       }
     }
 
+    stage('Security Test') {
+      steps {
+        echo 'ETAPA: SECURITY TEST - DEPENDENCY-CHECK'
+        dependencyCheck odcInstallation: 'DC-DSO',
+          nvdCredentialsId: 'nvd-api-key',
+          additionalArguments: '--scan . --format HTML --format XML --enableExperimental'
+
+        dependencyCheckPublisher pattern: 'dependency-check-report.xml'
+        archiveArtifacts artifacts: 'dependency-check-report.html'
+      }
+    }
+
     stage('Deploy') {
       steps {
         echo 'ETAPA 4: DEPLOY'
